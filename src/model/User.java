@@ -1,28 +1,50 @@
 package src.model;
-abstract class User {
+public abstract class User {
 
-    private String name;
+    private final String name;
     private final int id;
     private static int idCount;
-    private String email;
+    private final String email;
+    private final String login;
+    private final String password;
 
-    protected User(String name, String email){
+    protected User(String name, String email, String login, String password){
         if(name.isBlank()){
             throw new IllegalArgumentException("Name can`t be empty");
         }
-        if(email.isBlank() && !email.contains("@")){
+        if(email.isBlank() || email.isEmpty() ||!email.contains("@")){
             throw new IllegalArgumentException("Incorrect value");
         }
+        if(login.isBlank()){
+            throw new IllegalArgumentException("Incorrect value");
+        }
+        if(password.isBlank()){
+            throw new IllegalArgumentException("Incorrect format");
+        }
+        this.login = login;
+        this.password = password;
         this.name = name;
         this.email = email;
         this.id = ++idCount;
     }  
 
-    protected String getName(){
+    public String getName(){
         return name;
     }
 
-    protected String getEmail(){
+    public String getEmail(){
         return email;
+    }
+
+    public String getLogin(){
+        return login;
+    }
+
+    public String getPassword(){
+        return password;
+    }
+    
+    public void showMenu(){
+        System.out.println("MENU:");
     }
 }  
