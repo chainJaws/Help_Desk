@@ -1,3 +1,4 @@
+package src.model;
 abstract class User {
 
     private String name;

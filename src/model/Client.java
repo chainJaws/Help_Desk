@@ -1,3 +1,4 @@
+package src.model;
 public class Client extends User {
 
     
