@@ -4,10 +4,12 @@ import java.util.Scanner;
 
 import src.model.*;
 import src.repository.UserRepository;
+import src.service.AuthorizeService;
 
 public class Main {
     public static void main(String[] args) {
         UserRepository userStorrage = new UserRepository();
+        AuthorizeService authServ = new AuthorizeService(userStorrage);
 
         boolean q = true;
         Scanner scanner = new Scanner(System.in);
@@ -25,12 +27,7 @@ public class Main {
                     String login = scanner.nextLine();
                     System.out.print("Input password: ");
                     String password = scanner.nextLine();
-                    if(userStorrage.findRegisterUsers(login, password) == true){
-                        System.out.println("Succes!");
-                    }
-                    else{
-                        System.out.println("Oops somthing wrong(");
-                    }
+                    authServ.login(login, password);
                     break;
                 case 2:
                     System.out.println("===== REGISTRATION =====\n" + //

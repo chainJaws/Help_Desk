@@ -39,12 +39,12 @@ public abstract class User {
     public String getLogin(){
         return login;
     }
-
-    public String getPassword(){
-        return password;
-    }
     
     public void showMenu(){
         System.out.println("MENU:");
+    }
+
+    public boolean checkPassword(String password){
+       return this.password.equals(password);
     }
 }  
